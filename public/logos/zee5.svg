@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <rect width="120" height="120" rx="18" fill="#0f0718"/>
+  <circle cx="60" cy="60" r="34" fill="none" stroke="#a855f7" stroke-width="6"/>
+  <text x="60" y="67" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="22" font-weight="900">ZEE5</text>
+</svg>
