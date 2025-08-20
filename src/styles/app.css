@@ -102,3 +102,53 @@ body {
   padding: 0 18px;
   min-height: 70vh;
 }
+
+.hero {
+  background: linear-gradient(125deg, #1e3a8a, #2563eb, #7c3aed);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 32px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.hero h1 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.hero p {
+  max-width: 540px;
+  opacity: 0.9;
+}
+
+.hero-logos {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hero-logos img {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.cat-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
