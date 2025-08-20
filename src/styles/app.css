@@ -152,3 +152,59 @@ body {
   gap: 8px;
   flex-wrap: wrap;
 }
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 18px;
+}
+
+.plan-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.plan-logo-box {
+  background-color: #f1f5f9;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.plan-logo-box img {
+  width: 72px;
+  height: 72px;
+}
+
+.plan-price {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.old-price {
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: line-through;
+  font-weight: 400;
+}
+
+.btn {
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+.btn.whatsapp { background: #22c55e; color: #fff; border-color: #22c55e; }
