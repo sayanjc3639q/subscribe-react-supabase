@@ -1,8 +1,13 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { MessageCircle, Mail, Trash2 } from "lucide-react";
 import { submitOrder } from "../services/ottService";
+import { sendOrderEmail } from "../services/emailService";
+import { getImageKitUrl } from "../lib/imagekit";
 
 export default function CartView({ plans, cartIds, cycle, onRemove, onClear, onOrderSaved }) {
   const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [promo, setPromo] = useState("");
   const [discount, setDiscount] = useState(0);
@@ -35,54 +40,73 @@ export default function CartView({ plans, cartIds, cycle, onRemove, onClear, onO
     };
 
     const res = await submitOrder(payload);
+    const itemsSummary = items.map((i) => `- ${i.title} (Rs. ${i[priceKey]})`).join("\n");
+
+    if (email.trim()) {
+      await sendOrderEmail({
+        to: email.trim(),
+        customerName: name.trim(),
+        itemsSummary,
+        total
+      });
+    }
+
     const waNum = import.meta.env.VITE_WHATSAPP_NUMBER || "919830099887";
-    const summary = items.map((i) => `- ${i.title} (Rs. ${i[priceKey]})`).join("\n");
-    const msg = `Hello SUBsCRIBE! Order #${res.order?.id || "NEW"}\nName: ${name}\nWhatsApp: ${phone}\n${summary}\nTotal: Rs. ${total}`;
+    const msg = `Hello SUBsCRIBE! Order #${res.order?.id || "NEW"}\nName: ${name}\nWhatsApp: ${phone}\nEmail: ${email}\n${itemsSummary}\nTotal: Rs. ${total}`;
     window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, "_blank");
-    setStatus(`Order saved (${res.source}) and WhatsApp opened!`);
+    setStatus(`Order saved (${res.source}), Resend receipt triggered, and WhatsApp opened!`);
     onClear();
     onOrderSaved();
   };
 
   if (items.length === 0) {
     return (
-      <div className="panel">
+      <div className="glass-panel">
         <h2>Your Cart is Empty</h2>
-        <p style={{ color: "var(--muted)", marginTop: "6px" }}>Add OTT subscriptions to place an order.</p>
+        <p style={{ color: "var(--muted)", margin: "8px 0 16px" }}>Add an OTT subscription from the marketplace to checkout.</p>
+        <Link to="/browse" className="btn primary">Browse Subscriptions</Link>
       </div>
     );
   }
 
   return (
     <div className="cart-grid">
-      <div className="panel">
+      <div className="glass-panel">
         <h2 style={{ marginBottom: "12px" }}>Shopping Cart ({items.length})</h2>
         {items.map((item) => (
-          <div key={item.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 0", borderBottom: "1px solid var(--border)" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-              <img src={item.logo} alt="" style={{ width: "42px", height: "42px" }} />
+          <div key={item.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 0", borderBottom: "1px solid var(--border)", gap: "10px", flexWrap: "wrap" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+              <img src={getImageKitUrl(item.logo, { width: 100 })} alt={item.title} style={{ width: "44px", height: "44px" }} />
               <div>
-                <strong>{item.title}</strong>
+                <Link to={`/item/${item.id}`} style={{ fontWeight: 700, color: "var(--text)" }}>{item.title}</Link>
                 <div style={{ fontSize: "12px", color: "var(--muted)" }}>Rs. {item[priceKey]} ({cycle})</div>
               </div>
             </div>
-            <button className="btn" onClick={() => onRemove(item.id)}>Remove</button>
+            <button className="btn" onClick={() => onRemove(item.id)}>
+              <Trash2 size={14} /> Remove
+            </button>
           </div>
         ))}
       </div>
 
-      <div className="panel">
-        <h3>Checkout via Supabase &amp; WhatsApp</h3>
+      <div className="glass-panel">
+        <h3>Checkout (Supabase + Resend + WhatsApp)</h3>
         <div style={{ display: "flex", gap: "8px", margin: "12px 0" }}>
-          <input value={promo} onChange={(e) => setPromo(e.target.value)} placeholder="Promo (WELCOME10)" style={{ flex: 1, padding: "8px", border: "1px solid var(--border)", borderRadius: "6px" }} />
+          <input value={promo} onChange={(e) => setPromo(e.target.value)} placeholder="Promo (WELCOME10)" style={{ flex: 1, padding: "9px 12px", border: "1px solid var(--border)", borderRadius: "10px", background: "rgba(255,255,255,0.85)" }} />
           <button type="button" className="btn" onClick={applyPromo}>Apply</button>
         </div>
-        <p style={{ fontSize: "20px", fontWeight: 800 }}>Total: Rs. {total}</p>
+        <p style={{ fontSize: "22px", fontWeight: 800 }}>Total: Rs. {total}</p>
         <form className="form-col" onSubmit={handleCheckout}>
           <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Full Name" required />
-          <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="WhatsApp Number" required />
-          <button type="submit" className="btn whatsapp">Place Order via WhatsApp</button>
+          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email for Resend Receipt" required />
+          <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="WhatsApp Number" required />
+          <button type="submit" className="btn whatsapp">
+            <MessageCircle size={15} /> Place Order via WhatsApp
+          </button>
         </form>
+        <p style={{ fontSize: "11.5px", color: "var(--muted)", marginTop: "10px", display: "flex", alignItems: "center", gap: "5px" }}>
+          <Mail size={13} /> Receipt sent via Resend &bull; <Link to="/terms">Terms</Link>
+        </p>
         {status && <p style={{ marginTop: "10px", fontSize: "13px", color: "var(--green)", fontWeight: 600 }}>{status}</p>}
       </div>
     </div>

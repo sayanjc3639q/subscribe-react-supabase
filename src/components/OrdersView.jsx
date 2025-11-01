@@ -1,9 +1,12 @@
 import React from "react";
+import { PackageCheck } from "lucide-react";
 
 export default function OrdersView({ orders }) {
   return (
-    <div className="panel">
-      <h2 style={{ marginBottom: "12px" }}>Recent Orders ({orders.length})</h2>
+    <div className="glass-panel">
+      <h2 style={{ marginBottom: "14px", display: "flex", alignItems: "center", gap: "8px" }}>
+        <PackageCheck size={20} color="#2563eb" /> Recent Orders ({orders.length})
+      </h2>
       {orders.length === 0 ? (
         <p style={{ color: "var(--muted)" }}>No orders placed yet.</p>
       ) : (

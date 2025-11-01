@@ -1,34 +1,40 @@
 import React from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { Heart, ShoppingCart, Zap } from "lucide-react";
+import { getImageKitUrl } from "../lib/imagekit";
 
-export default function PlanCard({ plan, cycle, onAddCart, onToggleWatch, isWatched, onSelectDetail }) {
+export default function PlanCard({ plan, cycle, onAddCart, onToggleWatch, isWatched }) {
+  const navigate = useNavigate();
   const priceKey = cycle === "yearly" ? "price_yearly" : cycle === "quarterly" ? "price_quarterly" : "price_monthly";
   const price = plan[priceKey];
 
   return (
-    <article className="plan-card">
-      <div className="plan-logo-box" style={{ cursor: "pointer" }} onClick={() => onSelectDetail(plan)}>
-        <img src={plan.logo} alt={plan.title} />
+    <article className="item-card">
+      <div className="item-thumb" onClick={() => navigate(`/item/${plan.id}`)}>
+        <img src={getImageKitUrl(plan.logo, { width: 220 })} alt={plan.title} loading="lazy" />
       </div>
+
       <div>
-        <div style={{ fontSize: "11px", color: "var(--primary)", fontWeight: 700, textTransform: "uppercase" }}>
+        <div style={{ fontSize: "11px", color: "var(--blue)", fontWeight: 700, textTransform: "uppercase", marginBottom: "4px" }}>
           {plan.category} &bull; {plan.sold} sold
         </div>
-        <h3 style={{ fontSize: "16px", margin: "4px 0", cursor: "pointer" }} onClick={() => onSelectDetail(plan)}>
+        <Link to={`/item/${plan.id}`} style={{ fontSize: "15.5px", fontWeight: 700, color: "var(--text)", display: "block", marginBottom: "6px" }}>
           {plan.title}
-        </h3>
-        <div className="plan-price">
+        </Link>
+        <div className="item-price">
           Rs. {price} <span className="old-price">Rs. {plan.old_price}</span>
         </div>
-        <p style={{ fontSize: "12px", color: "var(--muted)", marginTop: "4px" }}>
-          Seller: {plan.seller}
-        </p>
+        <div style={{ fontSize: "12px", color: "var(--green)", fontWeight: 600, display: "flex", alignItems: "center", gap: "4px", marginTop: "4px" }}>
+          <Zap size={12} /> Instant WhatsApp Delivery
+        </div>
       </div>
+
       <div style={{ display: "flex", gap: "8px" }}>
         <button className="btn primary" style={{ flex: 1 }} onClick={() => onAddCart(plan.id)}>
-          Add to Cart
+          <ShoppingCart size={14} /> Add to Cart
         </button>
-        <button className="btn" onClick={() => onToggleWatch(plan.id)}>
-          {isWatched ? "Watching" : "Watch"}
+        <button className="btn" onClick={() => onToggleWatch(plan.id)} aria-label="Toggle Watchlist">
+          <Heart size={14} fill={isWatched ? "#e53238" : "none"} color={isWatched ? "#e53238" : "currentColor"} />
         </button>
       </div>
     </article>

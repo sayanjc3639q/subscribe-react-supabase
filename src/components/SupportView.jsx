@@ -1,32 +1,54 @@
-import React from "react";
+import React, { useState } from "react";
+import { MessageCircle, Mail } from "lucide-react";
+import { sendOrderEmail } from "../services/emailService";
 
 export default function SupportView() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [issue, setIssue] = useState("");
+  const [sentMsg, setSentMsg] = useState("");
   const waNum = import.meta.env.VITE_WHATSAPP_NUMBER || "919830099887";
+
+  const handleTicket = async (e) => {
+    e.preventDefault();
+    await sendOrderEmail({
+      to: email.trim(),
+      customerName: name.trim(),
+      itemsSummary: `Support Ticket: ${issue}`,
+      total: 0
+    });
+    setSentMsg("Support ticket logged via Resend! For faster help, click Chat on WhatsApp.");
+    setIssue("");
+  };
+
   return (
     <div className="cart-grid">
-      <div className="panel">
+      <div className="glass-panel">
         <h2>Customer Support</h2>
         <p style={{ color: "var(--muted)", margin: "10px 0 16px" }}>
-          Support is available daily from 9:00 AM to 11:00 PM IST for replacements, PIN resets, and renewals.
+          Daily support from <strong>9:00 AM to 11:00 PM IST</strong> for instant replacements, PIN resets, and renewals.
         </p>
         <a
           href={`https://wa.me/${waNum}?text=${encodeURIComponent("Hi SUBsCRIBE Support, I need help with my subscription.")}`}
           target="_blank"
           rel="noreferrer"
           className="btn whatsapp"
-          style={{ display: "inline-block", textDecoration: "none" }}
         >
-          Chat on WhatsApp
+          <MessageCircle size={15} /> Chat on WhatsApp
         </a>
       </div>
 
-      <div className="panel">
-        <h2>Terms &amp; Conditions</h2>
-        <ul style={{ paddingLeft: "18px", fontSize: "14px", color: "var(--muted)", marginTop: "10px" }}>
-          <li>Digital delivery via WhatsApp within 5–15 minutes of order confirmation.</li>
-          <li>Private profile plans are strictly single-user; do not alter account passwords.</li>
-          <li>Full-term replacement warranty on all active subscriptions.</li>
-        </ul>
+      <div className="glass-panel">
+        <h3>Email Support Ticket (Resend)</h3>
+        <form className="form-col" onSubmit={handleTicket}>
+          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your Name" required />
+          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your Email" required />
+          <input value={issue} onChange={(e) => setIssue(e.target.value)} placeholder="Describe your issue..." required />
+          <button type="submit" className="btn primary">
+            <Mail size={14} /> Send Ticket
+          </button>
+        </form>
+        {sentMsg && <p style={{ marginTop: "10px", fontSize: "13px", color: "var(--green)", fontWeight: 600 }}>{sentMsg}</p>}
       </div>
     </div>
   );

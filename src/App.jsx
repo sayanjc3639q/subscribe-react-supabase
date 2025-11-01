@@ -1,20 +1,20 @@
 import React, { useState, useEffect } from "react";
+import { HashRouter, Routes, Route, Link } from "react-router-dom";
 import { getPlans, getOrders } from "./services/ottService";
 import Navbar from "./components/Navbar";
-import PlanCard from "./components/PlanCard";
-import PlanDetailModal from "./components/PlanDetailModal";
+import HomePage from "./pages/HomePage";
+import BrowsePage from "./pages/BrowsePage";
+import DetailPage from "./pages/DetailPage";
+import WatchlistPage from "./pages/WatchlistPage";
 import CartView from "./components/CartView";
 import OrdersView from "./components/OrdersView";
 import SupportView from "./components/SupportView";
+import TermsPage from "./pages/TermsPage";
 
 export default function App() {
   const [plans, setPlans] = useState([]);
   const [orders, setOrders] = useState([]);
-  const [page, setPage] = useState("home");
-  const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("all");
   const [cycle, setCycle] = useState("monthly");
-  const [selectedPlan, setSelectedPlan] = useState(null);
   const [cartIds, setCartIds] = useState(() => JSON.parse(localStorage.getItem("sub_react_cart") || "[]"));
   const [watchIds, setWatchIds] = useState(() => JSON.parse(localStorage.getItem("sub_react_watch") || "[]"));
 
@@ -43,109 +43,85 @@ export default function App() {
     setWatchIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   };
 
-  const filteredPlans = plans.filter((p) => {
-    if (page === "watchlist" && !watchIds.includes(p.id)) return false;
-    if (page === "home" && category !== "all" && p.category !== category) return false;
-    if (search && !p.title.toLowerCase().includes(search.toLowerCase())) return false;
-    return true;
-  });
-
   return (
-    <div>
-      <Navbar
-        page={page}
-        setPage={setPage}
-        search={search}
-        setSearch={setSearch}
-        cartCount={cartIds.length}
-        watchCount={watchIds.length}
-      />
+    <HashRouter>
+      <Navbar cartCount={cartIds.length} watchCount={watchIds.length} />
 
       <main className="container">
-        {(page === "home" || page === "watchlist") && (
-          <>
-            {page === "home" && (
-              <section className="hero">
-                <div>
-                  <h1>SUBsCRIBE OTT Marketplace</h1>
-                  <p>Upgraded React + Supabase digital subscription marketplace with instant WhatsApp delivery.</p>
-                </div>
-                <div className="hero-logos">
-                  <img src="/logos/netflix.svg" alt="Netflix" />
-                  <img src="/logos/prime.svg" alt="Prime" />
-                  <img src="/logos/hotstar.svg" alt="Hotstar" />
-                  <img src="/logos/spotify.svg" alt="Spotify" />
-                  <img src="/logos/bundle.svg" alt="Bundle" />
-                </div>
-              </section>
-            )}
-
-            <div className="toolbar">
-              <div className="cat-group">
-                {page === "home" && ["all", "video", "music", "gaming", "bundle"].map((cat) => (
-                  <button
-                    key={cat}
-                    className={`nav-pill ${category === cat ? "active" : ""}`}
-                    onClick={() => setCategory(cat)}
-                  >
-                    {cat.toUpperCase()}
-                  </button>
-                ))}
-              </div>
-              <div className="cat-group">
-                {["monthly", "quarterly", "yearly"].map((c) => (
-                  <button
-                    key={c}
-                    className={`nav-pill ${cycle === c ? "active" : ""}`}
-                    onClick={() => setCycle(c)}
-                  >
-                    {c}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="plans-grid">
-              {filteredPlans.map((plan) => (
-                <PlanCard
-                  key={plan.id}
-                  plan={plan}
-                  cycle={cycle}
-                  onAddCart={addToCart}
-                  onToggleWatch={toggleWatch}
-                  isWatched={watchIds.includes(plan.id)}
-                  onSelectDetail={setSelectedPlan}
-                />
-              ))}
-            </div>
-          </>
-        )}
-
-        {page === "cart" && (
-          <CartView
-            plans={plans}
-            cartIds={cartIds}
-            cycle={cycle}
-            onRemove={(id) => setCartIds(cartIds.filter((x) => x !== id))}
-            onClear={() => setCartIds([])}
-            onOrderSaved={refreshData}
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <HomePage
+                plans={plans}
+                cycle={cycle}
+                setCycle={setCycle}
+                onAddCart={addToCart}
+                onToggleWatch={toggleWatch}
+                watchIds={watchIds}
+              />
+            }
           />
-        )}
-
-        {page === "orders" && <OrdersView orders={orders} />}
-        {page === "support" && <SupportView />}
+          <Route
+            path="/browse"
+            element={
+              <BrowsePage
+                plans={plans}
+                cycle={cycle}
+                setCycle={setCycle}
+                onAddCart={addToCart}
+                onToggleWatch={toggleWatch}
+                watchIds={watchIds}
+              />
+            }
+          />
+          <Route
+            path="/item/:id"
+            element={
+              <DetailPage
+                plans={plans}
+                cycle={cycle}
+                onAddCart={addToCart}
+                onToggleWatch={toggleWatch}
+                watchIds={watchIds}
+              />
+            }
+          />
+          <Route
+            path="/watchlist"
+            element={
+              <WatchlistPage
+                plans={plans}
+                cycle={cycle}
+                onAddCart={addToCart}
+                onToggleWatch={toggleWatch}
+                watchIds={watchIds}
+              />
+            }
+          />
+          <Route
+            path="/cart"
+            element={
+              <CartView
+                plans={plans}
+                cartIds={cartIds}
+                cycle={cycle}
+                onRemove={(id) => setCartIds(cartIds.filter((x) => x !== id))}
+                onClear={() => setCartIds([])}
+                onOrderSaved={refreshData}
+              />
+            }
+          />
+          <Route path="/orders" element={<OrdersView orders={orders} />} />
+          <Route path="/support" element={<SupportView />} />
+          <Route path="/terms" element={<TermsPage />} />
+        </Routes>
       </main>
 
-      <PlanDetailModal
-        plan={selectedPlan}
-        cycle={cycle}
-        onClose={() => setSelectedPlan(null)}
-        onAddCart={addToCart}
-      />
-
       <footer className="footer">
-        SUBsCRIBE React + Supabase &bull; Orders placed via WhatsApp
+        SUBsCRIBE Liquid Glass Marketplace &bull; Orders via WhatsApp &amp; Resend &bull;{" "}
+        <Link to="/support">Support</Link> &bull; <Link to="/terms">Terms</Link>
       </footer>
-    </div>
+    </HashRouter>
   );
 }
