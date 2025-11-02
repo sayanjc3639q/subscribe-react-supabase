@@ -1,24 +1,32 @@
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Heart, ShoppingCart, Zap } from "lucide-react";
+import clsx from "clsx";
+import { Heart, ShoppingCart, Star, Zap } from "lucide-react";
 import { getImageKitUrl } from "../lib/imagekit";
 
 export default function PlanCard({ plan, cycle, onAddCart, onToggleWatch, isWatched }) {
   const navigate = useNavigate();
   const priceKey = cycle === "yearly" ? "price_yearly" : cycle === "quarterly" ? "price_quarterly" : "price_monthly";
   const price = plan[priceKey];
+  const discountPct = plan.old_price > price ? Math.round((1 - price / plan.old_price) * 100) : 0;
 
   return (
     <article className="item-card">
       <div className="item-thumb" onClick={() => navigate(`/item/${plan.id}`)}>
+        {discountPct > 0 && <span className="discount-tag">{discountPct}% OFF</span>}
         <img src={getImageKitUrl(plan.logo, { width: 220 })} alt={plan.title} loading="lazy" />
       </div>
 
       <div>
-        <div style={{ fontSize: "11px", color: "var(--blue)", fontWeight: 700, textTransform: "uppercase", marginBottom: "4px" }}>
-          {plan.category} &bull; {plan.sold} sold
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "4px" }}>
+          <span style={{ fontSize: "11px", color: "var(--blue)", fontWeight: 700, textTransform: "uppercase" }}>
+            {plan.category}
+          </span>
+          <span className="rating-row">
+            <Star size={12} fill="#f59e0b" color="#f59e0b" /> 4.8 ({plan.sold} sold)
+          </span>
         </div>
-        <Link to={`/item/${plan.id}`} style={{ fontSize: "15.5px", fontWeight: 700, color: "var(--text)", display: "block", marginBottom: "6px" }}>
+        <Link to={`/item/${plan.id}`} style={{ fontSize: "15px", fontWeight: 700, color: "var(--text)", display: "block", marginBottom: "6px" }}>
           {plan.title}
         </Link>
         <div className="item-price">
@@ -30,10 +38,14 @@ export default function PlanCard({ plan, cycle, onAddCart, onToggleWatch, isWatc
       </div>
 
       <div style={{ display: "flex", gap: "8px" }}>
-        <button className="btn primary" style={{ flex: 1 }} onClick={() => onAddCart(plan.id)}>
+        <button className={clsx("btn", "primary")} style={{ flex: 1 }} onClick={() => onAddCart(plan.id)}>
           <ShoppingCart size={14} /> Add to Cart
         </button>
-        <button className="btn" onClick={() => onToggleWatch(plan.id)} aria-label="Toggle Watchlist">
+        <button
+          className={clsx("btn", isWatched && "watched")}
+          onClick={() => onToggleWatch(plan.id)}
+          aria-label="Toggle Watchlist"
+        >
           <Heart size={14} fill={isWatched ? "#e53238" : "none"} color={isWatched ? "#e53238" : "currentColor"} />
         </button>
       </div>

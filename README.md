@@ -1,9 +1,10 @@
-# SUBsCRIBE — Liquid Glass eBay-Style OTT Marketplace (React + Supabase)
+# SUBsCRIBE — Digital OTT & Subscription Storefront (React + Supabase)
 
-A modern React + Vite eBay-inspired OTT subscription marketplace featuring a **Liquid Glass UI**, **multipage routing** (`react-router-dom`), **Supabase** database integration, **ImageKit** image transforms, **Resend** email confirmations via Netlify Functions, and **WhatsApp** order checkout.
+A clean React + Vite e-commerce storefront for OTT, music, and gaming subscriptions featuring **Zustand** state management, **Sonner** toast notifications, **multipage routing** (`react-router-dom`), **Supabase** database integration, **ImageKit** image transforms, **Resend** email confirmations via Netlify Functions, and **WhatsApp** order checkout.
 
 ## Features
-- **Liquid Glass eBay UI:** Full-width sticky glass utility bar, search header, category strip, ambient mesh gradients, and responsive listing cards
+- **E-Commerce Storefront UI:** Full-width sticky navigation bar, search header, category strip, discount badges, ratings, and responsive product cards
+- **State & Notifications:** Persistent cart and watchlist with `zustand`, toast notifications with `sonner`, and class composition with `clsx`
 - **Multipage Routing (`HashRouter`):** `/`, `/browse`, `/item/:id`, `/watchlist`, `/cart`, `/orders`, `/support`, `/terms`
 - **Supabase BaaS:** Fetches `plans` and saves `orders` (`supabase/schema.sql`), with automatic `localStorage` fallback
 - **ImageKit Integration (`src/lib/imagekit.js`):** Responsive CDN transforms (`?tr=w-...,q-85,f-auto`) when `VITE_IMAGEKIT_URL_ENDPOINT` is configured

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { toast } from "sonner";
 import { MessageCircle, Mail, Trash2 } from "lucide-react";
 import { submitOrder } from "../services/ottService";
 import { sendOrderEmail } from "../services/emailService";
@@ -22,9 +23,11 @@ export default function CartView({ plans, cartIds, cycle, onRemove, onClear, onO
     if (promo.trim().toUpperCase() === "WELCOME10") {
       setDiscount(Math.round(subtotal * 0.1));
       setStatus("WELCOME10 applied (10% OFF)");
+      toast.success("Promo code WELCOME10 applied (10% OFF)");
     } else {
       setDiscount(0);
       setStatus("Invalid promo code");
+      toast.error("Invalid promo code");
     }
   };
 
@@ -55,6 +58,7 @@ export default function CartView({ plans, cartIds, cycle, onRemove, onClear, onO
     const msg = `Hello SUBsCRIBE! Order #${res.order?.id || "NEW"}\nName: ${name}\nWhatsApp: ${phone}\nEmail: ${email}\n${itemsSummary}\nTotal: Rs. ${total}`;
     window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, "_blank");
     setStatus(`Order saved (${res.source}), Resend receipt triggered, and WhatsApp opened!`);
+    toast.success(`Order placed! Receipt queued & WhatsApp opened.`);
     onClear();
     onOrderSaved();
   };

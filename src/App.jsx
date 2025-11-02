@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import { HashRouter, Routes, Route, Link } from "react-router-dom";
-import { getPlans, getOrders } from "./services/ottService";
+import { Toaster } from "sonner";
+import { useShopStore } from "./store/useShopStore";
 import Navbar from "./components/Navbar";
 import HomePage from "./pages/HomePage";
 import BrowsePage from "./pages/BrowsePage";
@@ -12,36 +13,24 @@ import SupportView from "./components/SupportView";
 import TermsPage from "./pages/TermsPage";
 
 export default function App() {
-  const [plans, setPlans] = useState([]);
-  const [orders, setOrders] = useState([]);
-  const [cycle, setCycle] = useState("monthly");
-  const [cartIds, setCartIds] = useState(() => JSON.parse(localStorage.getItem("sub_react_cart") || "[]"));
-  const [watchIds, setWatchIds] = useState(() => JSON.parse(localStorage.getItem("sub_react_watch") || "[]"));
-
-  const refreshData = async () => {
-    setPlans(await getPlans());
-    setOrders(await getOrders());
-  };
-
-  useEffect(() => {
-    refreshData();
-  }, []);
-
-  useEffect(() => {
-    localStorage.setItem("sub_react_cart", JSON.stringify(cartIds));
-  }, [cartIds]);
+  const {
+    plans,
+    orders,
+    cycle,
+    cartIds,
+    watchIds,
+    loadInitialData,
+    refreshOrders,
+    setCycle,
+    addToCart,
+    removeFromCart,
+    clearCart,
+    toggleWatch,
+  } = useShopStore();
 
   useEffect(() => {
-    localStorage.setItem("sub_react_watch", JSON.stringify(watchIds));
-  }, [watchIds]);
-
-  const addToCart = (id) => {
-    if (!cartIds.includes(id)) setCartIds([...cartIds, id]);
-  };
-
-  const toggleWatch = (id) => {
-    setWatchIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
-  };
+    loadInitialData();
+  }, [loadInitialData]);
 
   return (
     <HashRouter>
@@ -106,9 +95,9 @@ export default function App() {
                 plans={plans}
                 cartIds={cartIds}
                 cycle={cycle}
-                onRemove={(id) => setCartIds(cartIds.filter((x) => x !== id))}
-                onClear={() => setCartIds([])}
-                onOrderSaved={refreshData}
+                onRemove={removeFromCart}
+                onClear={clearCart}
+                onOrderSaved={refreshOrders}
               />
             }
           />
@@ -119,9 +108,10 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        SUBsCRIBE Liquid Glass Marketplace &bull; Orders via WhatsApp &amp; Resend &bull;{" "}
+        SUBsCRIBE Digital Storefront &bull; Orders via WhatsApp &amp; Resend &bull;{" "}
         <Link to="/support">Support</Link> &bull; <Link to="/terms">Terms</Link>
       </footer>
+      <Toaster position="bottom-right" richColors />
     </HashRouter>
   );
 }

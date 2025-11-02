@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
+import clsx from "clsx";
 import PlanCard from "../components/PlanCard";
 
 export default function BrowsePage({ plans, cycle, setCycle, onAddCart, onToggleWatch, watchIds }) {
@@ -25,7 +26,7 @@ export default function BrowsePage({ plans, cycle, setCycle, onAddCart, onToggle
         <h2>{q ? `Results for "${searchParams.get("q")}"` : cat === "all" ? "All Listings" : `${cat.toUpperCase()} Subscriptions`} ({filtered.length})</h2>
         <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "center" }}>
           {["monthly", "quarterly", "yearly"].map((c) => (
-            <button key={c} className={`btn ${cycle === c ? "primary" : ""}`} onClick={() => setCycle(c)}>
+            <button key={c} className={clsx("btn", cycle === c && "primary")} onClick={() => setCycle(c)}>
               {c}
             </button>
           ))}
@@ -33,7 +34,7 @@ export default function BrowsePage({ plans, cycle, setCycle, onAddCart, onToggle
             value={sort}
             onChange={(e) => setSort(e.target.value)}
             aria-label="Sort listings"
-            style={{ padding: "8px 12px", borderRadius: "999px", border: "1px solid var(--border)", background: "var(--glass-strong)" }}
+            style={{ padding: "8px 12px", borderRadius: "8px", border: "1px solid var(--border)", background: "var(--card)" }}
           >
             <option value="featured">Best Match</option>
             <option value="low">Price: Low to High</option>

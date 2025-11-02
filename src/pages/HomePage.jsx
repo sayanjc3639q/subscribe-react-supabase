@@ -1,19 +1,20 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Sparkles, ArrowRight } from "lucide-react";
+import clsx from "clsx";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import PlanCard from "../components/PlanCard";
 import { getImageKitUrl } from "../lib/imagekit";
 
 export default function HomePage({ plans, cycle, setCycle, onAddCart, onToggleWatch, watchIds }) {
   return (
     <div>
-      <section className="hero-glass">
+      <section className="shop-banner">
         <div>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", background: "rgba(255,255,255,0.2)", padding: "4px 12px", borderRadius: "999px", fontSize: "12px", fontWeight: 700, marginBottom: "12px" }}>
-            <Sparkles size={13} /> Liquid Glass Marketplace
+          <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", background: "rgba(255,255,255,0.14)", padding: "4px 12px", borderRadius: "999px", fontSize: "12px", fontWeight: 700, marginBottom: "12px" }}>
+            <ShieldCheck size={13} /> Digital Subscriptions Storefront
           </span>
-          <h1>Digital OTT Deals, Instant Delivery</h1>
-          <p>Browse verified streaming, music, and gaming subscriptions backed by Supabase, Resend email receipts, and WhatsApp activation.</p>
+          <h1>Verified OTT &amp; Music Deals</h1>
+          <p>Save on streaming, music, and gaming subscriptions with instant WhatsApp activation and email receipts.</p>
           <Link to="/browse" className="btn white">
             Shop All Deals <ArrowRight size={15} />
           </Link>
@@ -31,7 +32,7 @@ export default function HomePage({ plans, cycle, setCycle, onAddCart, onToggleWa
         <h2>Today&apos;s Top Deals</h2>
         <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
           {["monthly", "quarterly", "yearly"].map((c) => (
-            <button key={c} className={`btn ${cycle === c ? "primary" : ""}`} onClick={() => setCycle(c)}>
+            <button key={c} className={clsx("btn", cycle === c && "primary")} onClick={() => setCycle(c)}>
               {c}
             </button>
           ))}

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { toast } from "sonner";
 import { MessageCircle, Mail } from "lucide-react";
 import { sendOrderEmail } from "../services/emailService";
 
@@ -18,6 +19,7 @@ export default function SupportView() {
       total: 0
     });
     setSentMsg("Support ticket logged via Resend! For faster help, click Chat on WhatsApp.");
+    toast.success("Support ticket sent via Resend!");
     setIssue("");
   };
 
