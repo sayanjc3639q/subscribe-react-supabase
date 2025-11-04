@@ -9,6 +9,7 @@ export const useShopStore = create(
       plans: [],
       orders: [],
       cycle: "monthly",
+      theme: "dark",
       cartIds: [],
       watchIds: [],
 
@@ -23,6 +24,11 @@ export const useShopStore = create(
       },
 
       setCycle: (cycle) => set({ cycle }),
+
+      toggleTheme: () =>
+        set((state) => ({
+          theme: state.theme === "dark" ? "light" : "dark"
+        })),
 
       addToCart: (id) => {
         const { cartIds } = get();
@@ -54,6 +60,7 @@ export const useShopStore = create(
       name: "subscribe-shop-storage",
       partialize: (state) => ({
         cycle: state.cycle,
+        theme: state.theme,
         cartIds: state.cartIds,
         watchIds: state.watchIds
       })
