@@ -42,6 +42,34 @@ export const FALLBACK_PLANS = [
     features: ["Live Sports + Originals", "2 Screens", "Works on TV & Mobile"]
   },
   {
+    id: "jiocinema-prem",
+    title: "JioCinema Premium 4K Ad-Free",
+    category: "video",
+    price_monthly: 49,
+    price_quarterly: 129,
+    price_yearly: 399,
+    old_price: 149,
+    sold: 134,
+    seller: "StreamHub_Official",
+    logo: "/logos/jiocinema.svg",
+    description: "Ad-free HBO, Peacock, and live sports in 4K UHD across up to 4 devices.",
+    features: ["4K Dolby Vision", "Ad-Free Movies & HBO", "4 Devices Supported"]
+  },
+  {
+    id: "zee5-4k",
+    title: "ZEE5 Premium 4K UHD",
+    category: "video",
+    price_monthly: 69,
+    price_quarterly: 179,
+    price_yearly: 549,
+    old_price: 249,
+    sold: 77,
+    seller: "StreamHub_Official",
+    logo: "/logos/zee5.svg",
+    description: "Watch ZEE5 originals, regional blockbusters, and live TV in 4K.",
+    features: ["4K UHD Streaming", "3 Devices", "Ad-Free Playback"]
+  },
+  {
     id: "spotify-ind",
     title: "Spotify Premium Individual",
     category: "music",
@@ -54,6 +82,20 @@ export const FALLBACK_PLANS = [
     logo: "/logos/spotify.svg",
     description: "Upgrades your existing Spotify account to Premium with offline downloads.",
     features: ["Own Email Activation", "Ad-Free Music", "Offline Downloads"]
+  },
+  {
+    id: "apple-music",
+    title: "Apple Music Lossless & Spatial Audio",
+    category: "music",
+    price_monthly: 55,
+    price_quarterly: 149,
+    price_yearly: 479,
+    old_price: 119,
+    sold: 92,
+    seller: "AudioDeals_Pro",
+    logo: "/logos/applemusic.svg",
+    description: "Hi-Res Lossless & Dolby Atmos streaming on iOS, Android, and macOS.",
+    features: ["Lossless + Dolby Atmos", "Lyrics & Offline Mode", "Cross-Platform"]
   },
   {
     id: "yt-premium",
@@ -112,6 +154,48 @@ export const FALLBACK_PLANS = [
     features: ["PC + Console", "EA Play Included", "Online Multiplayer"]
   },
   {
+    id: "ps-plus-extra",
+    title: "PlayStation Plus Extra",
+    category: "gaming",
+    price_monthly: 299,
+    price_quarterly: 799,
+    price_yearly: 2899,
+    old_price: 749,
+    sold: 58,
+    seller: "GameKey_India",
+    logo: "/logos/psplus.svg",
+    description: "Access hundreds of PS4 & PS5 titles plus online multiplayer.",
+    features: ["PS4 & PS5 Game Catalog", "Cloud Saves", "Online Multiplayer"]
+  },
+  {
+    id: "chatgpt-plus",
+    title: "ChatGPT Plus (GPT-4o) Shared Seat",
+    category: "productivity",
+    price_monthly: 349,
+    price_quarterly: 949,
+    price_yearly: 3499,
+    old_price: 1650,
+    sold: 161,
+    seller: "CreatorTools_IN",
+    logo: "/logos/chatgpt.svg",
+    description: "Priority access to GPT-4o, file analysis, DALL-E, and voice mode.",
+    features: ["GPT-4o & Reasoning", "Image Generation", "File & Code Analysis"]
+  },
+  {
+    id: "canva-pro",
+    title: "Canva Pro Team Invite",
+    category: "productivity",
+    price_monthly: 79,
+    price_quarterly: 199,
+    price_yearly: 599,
+    old_price: 499,
+    sold: 194,
+    seller: "CreatorTools_IN",
+    logo: "/logos/canva.svg",
+    description: "Activated directly on your own email with Brand Kit, Magic Resize & 100M+ assets.",
+    features: ["Own Email Activation", "Background Remover", "100M+ Pro Templates"]
+  },
+  {
     id: "mega-combo",
     title: "Binge Mega Bundle (Netflix + Prime + Spotify)",
     category: "bundle",
@@ -119,10 +203,38 @@ export const FALLBACK_PLANS = [
     price_quarterly: 629,
     price_yearly: 2199,
     old_price: 999,
-    sold: 134,
+    sold: 120,
     seller: "DigitalVault_IN",
     logo: "/logos/bundle.svg",
-    description: "All-in-one bundle combining Netflix 4K, Prime Video, and Spotify Premium.",
-    features: ["Netflix 4K + Prime + Spotify", "Save Over 75%", "Priority Support"]
+    description: "All-in-one monthly entertainment pack with full warranty.",
+    features: ["Netflix 4K + Prime + Spotify", "Priority UPI Verification", "Single Support Thread"]
+  },
+  {
+    id: "sports-combo",
+    title: "Sports & Cricket Combo (Hotstar + SonyLIV + ZEE5)",
+    category: "bundle",
+    price_monthly: 189,
+    price_quarterly: 499,
+    price_yearly: 1699,
+    old_price: 897,
+    sold: 84,
+    seller: "StreamHub_Official",
+    logo: "/logos/bundle.svg",
+    description: "Complete live sports + regional OTT bundle for cricket and football fans.",
+    features: ["Hotstar + SonyLIV + ZEE5", "Live Cricket & UCL", "TV & Mobile Support"]
+  },
+  {
+    id: "creator-ultimate",
+    title: "Creator Ultimate Pack (Canva Pro + ChatGPT + YT Premium)",
+    category: "bundle",
+    price_monthly: 399,
+    price_quarterly: 1099,
+    price_yearly: 3899,
+    old_price: 2278,
+    sold: 67,
+    seller: "CreatorTools_IN",
+    logo: "/logos/bundle.svg",
+    description: "Built for students and creators: AI assistant, design suite, and ad-free YouTube.",
+    features: ["Canva Pro + ChatGPT + YT", "Instant Email Delivery", "Full Term Warranty"]
   }
 ];
