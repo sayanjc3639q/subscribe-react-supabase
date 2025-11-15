@@ -36,3 +36,22 @@ export async function getOrders() {
   }
   return JSON.parse(localStorage.getItem(LOCAL_ORDERS_KEY) || "[]");
 }
+
+export async function updateOrderVerification(orderId, updates) {
+  if (isSupabaseConfigured && supabase) {
+    const { data, error } = await supabase
+      .from("orders")
+      .update(updates)
+      .eq("id", orderId)
+      .select()
+      .single();
+    if (!error && data) {
+      return { source: "supabase", order: data };
+    }
+  }
+  const existing = JSON.parse(localStorage.getItem(LOCAL_ORDERS_KEY) || "[]");
+  const updatedList = existing.map((o) => (String(o.id) === String(orderId) ? { ...o, ...updates } : o));
+  localStorage.setItem(LOCAL_ORDERS_KEY, JSON.stringify(updatedList));
+  const updatedOrder = updatedList.find((o) => String(o.id) === String(orderId));
+  return { source: "local", order: updatedOrder };
+}

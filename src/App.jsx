@@ -11,12 +11,16 @@ import CartView from "./components/CartView";
 import OrdersView from "./components/OrdersView";
 import SupportView from "./components/SupportView";
 import TermsPage from "./pages/TermsPage";
+import PrivacyPage from "./pages/PrivacyPage";
+import LoginPage from "./pages/LoginPage";
+import AdminPage from "./pages/AdminPage";
 
 export default function App() {
   const {
     plans,
     orders,
     cycle,
+    theme,
     cartIds,
     watchIds,
     loadInitialData,
@@ -25,12 +29,16 @@ export default function App() {
     addToCart,
     removeFromCart,
     clearCart,
-    toggleWatch,
+    toggleWatch
   } = useShopStore();
 
   useEffect(() => {
     loadInitialData();
   }, [loadInitialData]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme || "dark");
+  }, [theme]);
 
   return (
     <HashRouter>
@@ -104,14 +112,18 @@ export default function App() {
           <Route path="/orders" element={<OrdersView orders={orders} />} />
           <Route path="/support" element={<SupportView />} />
           <Route path="/terms" element={<TermsPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/admin" element={<AdminPage orders={orders} onOrderUpdated={refreshOrders} />} />
         </Routes>
       </main>
 
       <footer className="footer">
-        SUBsCRIBE Digital Storefront &bull; Orders via WhatsApp &amp; Resend &bull;{" "}
-        <Link to="/support">Support</Link> &bull; <Link to="/terms">Terms</Link>
+        SUBsCRIBE Digital Storefront &bull; UPI UTR Verification &amp; Resend Email Delivery &bull;{" "}
+        <Link to="/support">Support</Link> &bull; <Link to="/terms">Terms &amp; Conditions</Link> &bull;{" "}
+        <Link to="/privacy">Privacy Policy</Link>
       </footer>
-      <Toaster position="bottom-right" richColors />
+      <Toaster theme={theme === "light" ? "light" : "dark"} position="bottom-right" richColors />
     </HashRouter>
   );
 }

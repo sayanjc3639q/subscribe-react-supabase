@@ -12,7 +12,30 @@ export async function handler(event) {
   }
 
   try {
-    const { to, customerName, itemsSummary, total } = JSON.parse(event.body || "{}");
+    const body = JSON.parse(event.body || "{}");
+    const { type = "order_receipt", to, customerName, itemsSummary, total, utrNumber, orderId, userId, password, notes } = body;
+
+    const isCredentials = type === "credentials_delivery";
+    const subject = isCredentials
+      ? `SUBsCRIBE Order #${orderId} Verified — Your Subscription Credentials`
+      : `SUBsCRIBE Order Received (UPI UTR: ${utrNumber || "Pending"}) — Rs. ${total}`;
+
+    const html = isCredentials
+      ? `<h2>Payment Verified — Here are your credentials, ${customerName}!</h2>
+         <p>Order <strong>#${orderId}</strong> has been verified by our admin team.</p>
+         <pre>${itemsSummary}</pre>
+         <div style="background:#f3f4f6;padding:12px;border-radius:8px;margin:12px 0;">
+           <p><strong>User ID / Email:</strong> ${userId}</p>
+           <p><strong>Password / PIN:</strong> ${password}</p>
+           ${notes ? `<p><strong>Notes:</strong> ${notes}</p>` : ""}
+         </div>
+         <p>Please do not change the account password. Contact Support if you need help.</p>`
+      : `<h2>Thank you, ${customerName}!</h2>
+         <p>We received your online order and UPI UTR reference (<strong>${utrNumber || "N/A"}</strong>):</p>
+         <pre>${itemsSummary}</pre>
+         <p><strong>Total Paid: Rs. ${total}</strong></p>
+         <p>Status: <strong>Pending Admin Verification</strong>. Your login credentials will be emailed once verified.</p>`;
+
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -22,8 +45,8 @@ export async function handler(event) {
       body: JSON.stringify({
         from: "SUBsCRIBE Orders <orders@subscribe.example.com>",
         to: [to],
-        subject: `SUBsCRIBE Order Confirmation — Rs. ${total}`,
-        html: `<h2>Thank you, ${customerName}!</h2><p>Your OTT order has been recorded:</p><pre>${itemsSummary}</pre><p><strong>Total: Rs. ${total}</strong></p>`
+        subject,
+        html
       })
     });
 

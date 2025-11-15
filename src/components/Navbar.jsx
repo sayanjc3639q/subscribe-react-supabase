@@ -1,12 +1,17 @@
 import React, { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import { Search, ShoppingCart, Heart, ShieldCheck } from "lucide-react";
+import { Search, ShoppingCart, Heart, ShieldCheck, Sun, Moon, User, Shield, LogOut } from "lucide-react";
 import { isSupabaseConfigured } from "../lib/supabase";
+import { useShopStore } from "../store/useShopStore";
+import { useAuthStore } from "../store/useAuthStore";
 
 export default function Navbar({ cartCount, watchCount }) {
   const [query, setQuery] = useState("");
   const [cat, setCat] = useState("all");
   const navigate = useNavigate();
+
+  const { theme, toggleTheme } = useShopStore();
+  const { user, logout } = useAuthStore();
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -21,19 +26,42 @@ export default function Navbar({ cartCount, watchCount }) {
       <div className="utility-bar">
         <div className="utility-inner">
           <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
-            <ShieldCheck size={14} color="#2563eb" />
+            <ShieldCheck size={14} color="var(--blue)" />
             Welcome to <strong>SUBsCRIBE</strong> &bull; {isSupabaseConfigured ? "Supabase Live" : "Local Demo"}
           </span>
           <div className="utility-links">
+            <button type="button" className="link-btn" onClick={toggleTheme} aria-label="Toggle Theme">
+              {theme === "dark" ? <Sun size={13} /> : <Moon size={13} />}
+              {theme === "dark" ? "Light" : "Dark"}
+            </button>
             <Link to="/browse">Daily Deals</Link>
             <Link to="/orders">Orders</Link>
             <Link to="/support">Support</Link>
-            <Link to="/watchlist" style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
-              <Heart size={13} /> Watchlist ({watchCount})
+            <Link to="/watchlist">
+              <Heart size={13} style={{ verticalAlign: "middle" }} /> Watchlist ({watchCount})
             </Link>
-            <Link to="/cart" style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
-              <ShoppingCart size={13} /> Cart ({cartCount})
+            <Link to="/cart">
+              <ShoppingCart size={13} style={{ verticalAlign: "middle" }} /> Cart ({cartCount})
             </Link>
+            {user ? (
+              <>
+                {user.role === "admin" && (
+                  <Link to="/admin" style={{ color: "var(--yellow)", fontWeight: 700 }}>
+                    <Shield size={12} style={{ verticalAlign: "middle" }} /> Admin
+                  </Link>
+                )}
+                <Link to="/login">
+                  <User size={12} style={{ verticalAlign: "middle" }} /> {user.name}
+                </Link>
+                <button type="button" className="link-btn" onClick={logout} title="Sign Out">
+                  <LogOut size={12} />
+                </button>
+              </>
+            ) : (
+              <Link to="/login">
+                <User size={13} style={{ verticalAlign: "middle" }} /> Sign In
+              </Link>
+            )}
           </div>
         </div>
       </div>
@@ -48,7 +76,7 @@ export default function Navbar({ cartCount, watchCount }) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search for Netflix, Spotify, Prime, Bundles..."
+            placeholder="Search Netflix, ChatGPT, Canva, Spotify, Bundles..."
             aria-label="Search subscriptions"
           />
           <select value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Category">
@@ -56,6 +84,7 @@ export default function Navbar({ cartCount, watchCount }) {
             <option value="video">Video</option>
             <option value="music">Music</option>
             <option value="gaming">Gaming</option>
+            <option value="productivity">AI &amp; Tools</option>
             <option value="bundle">Bundles</option>
           </select>
           <button type="submit" className="search-btn">
@@ -70,12 +99,13 @@ export default function Navbar({ cartCount, watchCount }) {
           <NavLink to="/browse?cat=video">Video Streaming</NavLink>
           <NavLink to="/browse?cat=music">Music</NavLink>
           <NavLink to="/browse?cat=gaming">Gaming</NavLink>
+          <NavLink to="/browse?cat=productivity">AI &amp; Tools</NavLink>
           <NavLink to="/browse?cat=bundle">Combo Bundles</NavLink>
-          <NavLink to="/watchlist">Watchlist</NavLink>
-          <NavLink to="/cart">Cart</NavLink>
+          <NavLink to="/cart">Online Checkout</NavLink>
           <NavLink to="/orders">Orders</NavLink>
-          <NavLink to="/support">Customer Support</NavLink>
-          <NavLink to="/terms">Terms &amp; Conditions</NavLink>
+          <NavLink to="/terms">Terms</NavLink>
+          <NavLink to="/privacy">Privacy Policy</NavLink>
+          {user?.role === "admin" && <NavLink to="/admin">Admin Verify</NavLink>}
         </div>
       </nav>
     </div>
