@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate, useLocation } from "react-router-dom";
+import clsx from "clsx";
 import { Search, ShoppingCart, Heart, ShieldCheck, Sun, Moon, User, Shield, LogOut } from "lucide-react";
 import { isSupabaseConfigured } from "../lib/supabase";
 import { useShopStore } from "../store/useShopStore";
@@ -9,6 +10,8 @@ export default function Navbar({ cartCount, watchCount }) {
   const [query, setQuery] = useState("");
   const [cat, setCat] = useState("all");
   const navigate = useNavigate();
+  const location = useLocation();
+  const activeCat = location.pathname === "/browse" ? new URLSearchParams(location.search).get("cat") || "all" : null;
 
   const { theme, toggleTheme } = useShopStore();
   const { user, logout } = useAuthStore();
@@ -96,11 +99,11 @@ export default function Navbar({ cartCount, watchCount }) {
       <nav className="cat-nav" aria-label="Categories">
         <div className="cat-nav-inner">
           <NavLink to="/" end>Home</NavLink>
-          <NavLink to="/browse?cat=video">Video Streaming</NavLink>
-          <NavLink to="/browse?cat=music">Music</NavLink>
-          <NavLink to="/browse?cat=gaming">Gaming</NavLink>
-          <NavLink to="/browse?cat=productivity">AI &amp; Tools</NavLink>
-          <NavLink to="/browse?cat=bundle">Combo Bundles</NavLink>
+          <Link to="/browse?cat=video" className={clsx(activeCat === "video" && "active")}>Video Streaming</Link>
+          <Link to="/browse?cat=music" className={clsx(activeCat === "music" && "active")}>Music</Link>
+          <Link to="/browse?cat=gaming" className={clsx(activeCat === "gaming" && "active")}>Gaming</Link>
+          <Link to="/browse?cat=productivity" className={clsx(activeCat === "productivity" && "active")}>AI &amp; Tools</Link>
+          <Link to="/browse?cat=bundle" className={clsx(activeCat === "bundle" && "active")}>Combo Bundles</Link>
           <NavLink to="/cart">Online Checkout</NavLink>
           <NavLink to="/orders">Orders</NavLink>
           <NavLink to="/terms">Terms</NavLink>
