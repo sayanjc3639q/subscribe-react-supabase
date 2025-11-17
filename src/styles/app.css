@@ -31,7 +31,7 @@
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
-  --container-max: 1240px;
+  --container-max: 1560px;
 }
 
 [data-theme="light"] {
@@ -127,8 +127,10 @@ a {
 .header-inner,
 .cat-nav-inner,
 .container,
-.footer-inner {
+.footer-grid,
+.footer-bottom {
   max-width: var(--container-max);
+  width: 100%;
   margin-left: auto;
   margin-right: auto;
 }
@@ -201,7 +203,7 @@ a {
 .search-wrap {
   position: relative;
   flex: 1;
-  max-width: 620px;
+  max-width: 780px;
 }
 
 .search-bar {
@@ -433,7 +435,7 @@ a {
    Layout & Surface Panels
    ========================================================================== */
 .container {
-  padding: 28px 20px;
+  padding: 24px 28px;
   min-height: 68vh;
 }
 
