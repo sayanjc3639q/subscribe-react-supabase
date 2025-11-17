@@ -1,8 +1,9 @@
 import React, { useEffect } from "react";
-import { HashRouter, Routes, Route, Link } from "react-router-dom";
+import { HashRouter, Routes, Route } from "react-router-dom";
 import { Toaster } from "sonner";
 import { useShopStore } from "./store/useShopStore";
 import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 import HomePage from "./pages/HomePage";
 import BrowsePage from "./pages/BrowsePage";
 import DetailPage from "./pages/DetailPage";
@@ -21,15 +22,18 @@ export default function App() {
     orders,
     cycle,
     theme,
-    cartIds,
+    cartItems,
     watchIds,
     loadInitialData,
     refreshOrders,
     setCycle,
     addToCart,
+    updateQuantity,
+    updateItemCycle,
     removeFromCart,
     clearCart,
-    toggleWatch
+    toggleWatch,
+    moveWatchToCart
   } = useShopStore();
 
   useEffect(() => {
@@ -40,9 +44,11 @@ export default function App() {
     document.documentElement.setAttribute("data-theme", theme || "dark");
   }, [theme]);
 
+  const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+
   return (
     <HashRouter>
-      <Navbar cartCount={cartIds.length} watchCount={watchIds.length} />
+      <Navbar cartCount={cartCount} watchCount={watchIds.length} />
 
       <main className="container">
         <Routes>
@@ -90,7 +96,7 @@ export default function App() {
               <WatchlistPage
                 plans={plans}
                 cycle={cycle}
-                onAddCart={addToCart}
+                onMoveToCart={moveWatchToCart}
                 onToggleWatch={toggleWatch}
                 watchIds={watchIds}
               />
@@ -101,8 +107,9 @@ export default function App() {
             element={
               <CartView
                 plans={plans}
-                cartIds={cartIds}
-                cycle={cycle}
+                cartItems={cartItems}
+                onUpdateQty={updateQuantity}
+                onUpdateCycle={updateItemCycle}
                 onRemove={removeFromCart}
                 onClear={clearCart}
                 onOrderSaved={refreshOrders}
@@ -118,11 +125,7 @@ export default function App() {
         </Routes>
       </main>
 
-      <footer className="footer">
-        SUBsCRIBE Digital Storefront &bull; UPI UTR Verification &amp; Resend Email Delivery &bull;{" "}
-        <Link to="/support">Support</Link> &bull; <Link to="/terms">Terms &amp; Conditions</Link> &bull;{" "}
-        <Link to="/privacy">Privacy Policy</Link>
-      </footer>
+      <Footer />
       <Toaster theme={theme === "light" ? "light" : "dark"} position="bottom-right" richColors />
     </HashRouter>
   );
